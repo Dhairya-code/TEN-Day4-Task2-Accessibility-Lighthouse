@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A11yHub — Accessible keyboard-navigable tabs, ARIA landmarks, WCAG contrast checker, and Lighthouse audit dashboard."
+    />
+    <title>A11yHub — Accessible Tabs &amp; Contrast Guidelines</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='18' font-weight='bold' fill='white'%3EA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Day 4 · Task 2 · Accessibility &amp; Lighthouse</p>
+          <h1 class="site-title">A11yHub</h1>
+        </div>
+
+        <nav aria-label="Primary sections">
+          <ul class="nav-links">
+            <li><a href="#tabs-section" aria-label="Jump to interactive tabs">Tabs</a></li>
+            <li><a href="#contrast-section" aria-label="Jump to contrast guidelines">Contrast</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main-content" tabindex="-1">
+      <section id="tabs-section" class="panel" aria-labelledby="tabs-heading">
+        <div class="section-header">
+          <h2 id="tabs-heading">Keyboard-Navigable Workspace</h2>
+          <p class="section-subtitle">
+            Use <kbd>Tab</kbd> to enter the tablist, then <kbd>ArrowLeft</kbd>, <kbd>ArrowRight</kbd>,
+            <kbd>Home</kbd>, or <kbd>End</kbd> to switch tabs.
+          </p>
+        </div>
+
+        <div
+          class="tablist"
+          role="tablist"
+          aria-label="Accessibility workspace sections"
+        >
+          <button
+            id="tab-overview"
+            class="tab-btn"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="panel-overview"
+            tabindex="0"
+          >
+            ARIA Overview
+          </button>
+          <button
+            id="tab-contrast"
+            class="tab-btn"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-contrast"
+            tabindex="-1"
+          >
+            Contrast Checker
+          </button>
+          <button
+            id="tab-keyboard"
+            class="tab-btn"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-keyboard"
+            tabindex="-1"
+          >
+            Keyboard Matrix
+          </button>
+          <button
+            id="tab-lighthouse"
+            class="tab-btn"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="panel-lighthouse"
+            tabindex="-1"
+          >
+            Lighthouse Checklist
+          </button>
+        </div>
+
+        <p id="tab-live-status" class="sr-only" aria-live="polite"></p>
+
+        <div
+          id="panel-overview"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-overview"
+          tabindex="0"
+        >
+          <h3>Semantic Landmarks &amp; ARIA Labels</h3>
+          <p>
+            Every interactive control has an explicit accessible name via <code>&lt;label&gt;</code>,
+            <code>aria-label</code>, or <code>aria-labelledby</code>. Roving <code>tabindex</code>
+            keeps tab navigation predictable without trapping keyboard focus.
+          </p>
+          <div class="token-grid">
+            <article class="token-card">
+              <h4>Primary Text</h4>
+              <p class="token-sample" style="color: #0f172a; background: #ffffff">
+                #0f172a on #ffffff (17.7:1 AAA)
+              </p>
+            </article>
+            <article class="token-card">
+              <h4>Muted Body Text</h4>
+              <p class="token-sample" style="color: #334155; background: #ffffff">
+                #334155 on #ffffff (10.3:1 AAA)
+              </p>
+            </article>
+            <article class="token-card">
+              <h4>Primary Action</h4>
+              <p class="token-sample" style="color: #ffffff; background: #1d4ed8">
+                #ffffff on #1d4ed8 (6.7:1 AA+)
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div
+          id="panel-contrast"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-contrast"
+          tabindex="0"
+          hidden
+        >
+          <h3 id="contrast-section">WCAG 2.2 Contrast Checker</h3>
+          <p>
+            Test foreground and background hex colors against WCAG AA (4.5:1 normal, 3.0:1 large)
+            and AAA (7.0:1 normal) thresholds.
+          </p>
+
+          <form id="contrast-form" class="contrast-form" novalidate>
+            <div class="field">
+              <label for="fg-input">Foreground Hex</label>
+              <input
+                id="fg-input"
+                name="fg"
+                type="text"
+                value="#0f172a"
+                aria-describedby="fg-hint contrast-error"
+                aria-label="Foreground hex color"
+              />
+              <span id="fg-hint" class="field-hint">Format: #RGB or #RRGGBB</span>
+            </div>
+
+            <div class="field">
+              <label for="bg-input">Background Hex</label>
+              <input
+                id="bg-input"
+                name="bg"
+                type="text"
+                value="#ffffff"
+                aria-describedby="bg-hint contrast-error"
+                aria-label="Background hex color"
+              />
+              <span id="bg-hint" class="field-hint">Format: #RGB or #RRGGBB</span>
+            </div>
+
+            <div class="field form-btn-wrap">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                aria-label="Check WCAG contrast ratio"
+              >
+                Check Contrast
+              </button>
+              <button
+                type="button"
+                id="swap-colors-btn"
+                class="btn btn-secondary"
+                aria-label="Swap foreground and background colors"
+              >
+                Swap Colors
+              </button>
+            </div>
+          </form>
+
+          <p id="contrast-error" class="field-error" role="alert"></p>
+
+          <div id="contrast-preview" class="contrast-preview" aria-live="polite">
+            <p class="preview-sample" id="preview-sample-text">
+              Sample readable body text (16px) — Contrast Ratio: <strong id="ratio-output">17.74:1</strong>
+            </p>
+            <ul class="wcag-badges" id="wcag-badges" aria-label="WCAG compliance results"></ul>
+          </div>
+        </div>
+
+        <div
+          id="panel-keyboard"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-keyboard"
+          tabindex="0"
+          hidden
+        >
+          <h3>WAI-ARIA Tabs Keyboard Matrix</h3>
+          <table class="a11y-table">
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>Tab</kbd></td>
+                <td>Moves focus into the active tab or out to the active tabpanel.</td>
+              </tr>
+              <tr>
+                <td><kbd>ArrowRight</kbd></td>
+                <td>Activates and focuses the next tab (wraps from last to first).</td>
+              </tr>
+              <tr>
+                <td><kbd>ArrowLeft</kbd></td>
+                <td>Activates and focuses the previous tab (wraps from first to last).</td>
+              </tr>
+              <tr>
+                <td><kbd>Home</kbd> / <kbd>End</kbd></td>
+                <td>Jumps directly to the first or last tab in the tablist.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div
+          id="panel-lighthouse"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-lighthouse"
+          tabindex="0"
+          hidden
+        >
+          <h3>Lighthouse Audit Targets</h3>
+          <ul class="checklist">
+            <li>Descriptive <code>&lt;title&gt;</code>, <code>lang="en"</code>, and meta description.</li>
+            <li>All interactive elements have accessible names and >= 3:1 border contrast.</li>
+            <li>Text contrast >= 4.5:1 (normal) and >= 3:1 (large headings).</li>
+            <li>Zero render-blocking third-party scripts; fast local static delivery.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>A11yHub · Day 4 Task 2 · Verified with Node tests &amp; Google Lighthouse.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

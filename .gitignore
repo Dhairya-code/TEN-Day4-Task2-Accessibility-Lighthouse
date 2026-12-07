@@ -1,0 +1,9 @@
+node_modules/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+PROJECT_REPORT.md
+PROJECT_REPORT.pdf

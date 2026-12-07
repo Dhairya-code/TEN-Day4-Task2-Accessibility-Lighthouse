@@ -1,0 +1,9 @@
+{
+  "name": "day-4-task-2-accessibility-lighthouse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
